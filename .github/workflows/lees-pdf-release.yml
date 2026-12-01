@@ -318,3 +318,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PUBLIC_TAG: ${{ needs.validate.outputs.tag }}
         run: gh release edit "$PUBLIC_TAG" --repo lyq2010/lee-releases --draft=false --latest=false
+
+  cleanup:
+    if: ${{ !cancelled() && needs.promote.result == 'success' }}
+    needs: [validate, promote]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: lees-pdf-release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install cos-python-sdk-v5==1.9.38
+      - name: 双源核验后清理旧版 PDF 镜像
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_TAG: ${{ needs.validate.outputs.tag }}
+          COS_PUBLIC_BASE_URL: ${{ secrets.COS_PUBLIC_BASE_URL }}
+          TENCENT_COS_BUCKET: ${{ secrets.TENCENT_COS_BUCKET }}
+          TENCENT_COS_REGION: ${{ secrets.TENCENT_COS_REGION }}
+          TENCENT_COS_SECRET_ID: ${{ secrets.TENCENT_COS_SECRET_ID }}
+          TENCENT_COS_SECRET_KEY: ${{ secrets.TENCENT_COS_SECRET_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          R2_BUCKET: packing-list-releases
+        run: python3 release-tools/lees-pdf/mirror.py cleanup

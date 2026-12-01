@@ -11,7 +11,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from retention import prune
+from retention import prune, release_names
 
 SCRIPT = Path(__file__).parent
 SOURCES = ('cos', 'r2')
@@ -90,6 +90,14 @@ def manifest_metadata(outer, payload, source):
     return (json.dumps(metadata, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
+def verify_manifest_heads(source, outer, payload, prefix, pointers):
+    expected = identity(manifest_metadata(outer, payload, source))
+    versioned = prefix + 'release-manifest.json'
+    for key in (versioned, 'latest-lees-pdf.json') if pointers else (versioned,):
+        if public_identity(urllib.parse.urljoin(base(source), key)) != expected:
+            raise RuntimeError('Mirror manifest does not match signed release')
+
+
 def github_previous_manifest():
     # The signed prior release comes from GitHub, never from a bucket object GET.
     rows = json.loads(subprocess.check_output([
@@ -108,6 +116,41 @@ def github_previous_manifest():
     if verified['payload']['releaseId'] != tag or tag != 'lees-pdf-v' + verified['payload']['version']:
         raise RuntimeError('Prior GitHub release identity mismatch')
     return json.loads(raw), verified
+
+
+def cleanup_published():
+    published = github_previous_manifest()
+    if not published or published[1]['payload']['releaseId'] != env('PUBLIC_TAG'):
+        raise RuntimeError('Latest public GitHub PDF release must match before cleanup')
+    outer, verified = published
+    payload = verified['payload']
+    version = payload['version']
+    prefix = f'lees-pdf/releases/{version}/'
+    assets = {}
+    for platform in payload['platforms'].values():
+        for kind in ('updaterArtifact', 'installerArtifact'):
+            artifact = platform[kind]
+            key, size = artifact['path'], artifact['size']
+            name = Path(key).name
+            if not name or key != prefix + name or name not in release_names(version) or not 0 < size <= 768 * 1024 * 1024:
+                raise RuntimeError('Invalid signed PDF asset')
+            assets[key] = size
+
+    def check_pointers():
+        for source in SOURCES:
+            verify_manifest_heads(source, outer, payload, prefix, pointers=True)
+
+    def check_current_release():
+        check_pointers()
+        for key, size in assets.items():
+            cos, r2 = (public_identity(urllib.parse.urljoin(base(source), key)) for source in SOURCES)
+            if not cos or cos != r2 or cos[1] != size:
+                raise RuntimeError(f'Current signed PDF asset absent or inconsistent: {key}')
+
+    required = set(assets) | {prefix + 'release-manifest.json', prefix + 'SHA256SUMS'}
+    check_current_release()
+    prune(version, base('cos'), required, check_pointers)
+    check_current_release()
 
 
 def put(source, key, file, mutable=False):
@@ -201,12 +244,7 @@ class Release:
         self.readiness(source)
 
     def verify_source(self, source, pointers=False, assets=True):
-        expected = self.metadata(source)
-        digest = identity(expected)
-        for key in ([self.prefix + 'release-manifest.json', 'latest-lees-pdf.json'] if pointers
-                    else [self.prefix + 'release-manifest.json']):
-            if public_identity(urllib.parse.urljoin(base(source), key)) != digest:
-                raise RuntimeError('Mirror manifest does not match signed release')
+        verify_manifest_heads(source, self.outer, self.payload, self.prefix, pointers)
         if assets:
             for key, expected in self.expected.items():
                 actual = public_identity(urllib.parse.urljoin(base(source), key))
@@ -233,13 +271,7 @@ class Release:
                 continue
             raise RuntimeError('Existing pointer does not match a signed GitHub release; download refused')
 
-    def cleanup(self, assets_verified=False):
-        # publish() just verified every immutable asset in this process. Check both pointers again before pruning.
-        self.verify_both(pointers=True, assets=not assets_verified)
-        prune(self.version, base('cos'))
-        self.verify_both(pointers=True)
-
-    def publish(self, *, retain_previous=False):
+    def publish(self):
         self.verify_both()
         for source in SOURCES:
             self.readiness(source)
@@ -249,20 +281,18 @@ class Release:
             local = self.root / f'manifest-{source}.json'
             local.write_bytes(self.metadata(source))
             put(source, 'latest-lees-pdf.json', local, mutable=True)
-        if retain_previous:
-            self.verify_both(pointers=True)
-        else:
-            self.cleanup(assets_verified=True)
+        self.verify_both(pointers=True)
 
 
 if __name__ == '__main__':
-    mode = sys.argv[1]
-    if mode not in ('stage', 'release', 'release-retain-previous', 'cleanup'):
-        raise RuntimeError('Invalid mirror mode')
-    release = Release(Path(sys.argv[2]))
-    if mode == 'stage':
-        release.stage(env('MIRROR'))
-    elif mode in ('release', 'release-retain-previous'):
-        release.publish(retain_previous=mode == 'release-retain-previous')
+    mode, *args = sys.argv[1:]
+    if mode == 'cleanup' and not args:
+        cleanup_published()
+    elif mode in ('stage', 'release', 'release-retain-previous') and len(args) == 1:
+        release = Release(Path(args[0]))
+        if mode == 'stage':
+            release.stage(env('MIRROR'))
+        else:
+            release.publish()
     else:
-        release.cleanup()
+        raise RuntimeError('Invalid mirror mode or arguments')

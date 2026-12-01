@@ -25,7 +25,7 @@ class ReleaseTests(unittest.TestCase):
                                                    'COS_PUBLIC_BASE_URL': 'https://cos.example/'})
         self.environment.start()
         self.addCleanup(self.environment.stop)
-        name = 'lees-pdf-test-setup.exe'
+        name = 'lees-pdf-1.0.1-windows-x86_64-setup.exe'
         data = b'public test installer'
         (self.root / name).write_bytes(data)
         sha = hashlib.sha256(data).hexdigest()
@@ -56,37 +56,48 @@ class ReleaseTests(unittest.TestCase):
         self.writes.append((source, key))
         self.store[mirror.base(source) + key] = file.read_bytes()
 
-    def run_release(self, put=None, prune=None, *, retain_previous=False):
+    def run_release(self, put=None):
         with patch.object(mirror, 'public_identity', side_effect=self.digest), \
              patch.object(mirror, 'put', side_effect=put or self.put), \
-             patch.object(mirror, 'prune', side_effect=prune or (lambda *args: self.deleted.append(args))), \
+             patch.object(mirror, 'prune', side_effect=lambda *args: self.deleted.append(args)), \
              patch.object(self.release, 'check_previous'):
-            self.release.publish(retain_previous=retain_previous)
+            self.release.publish()
 
-    def test_both_sources_verified_before_pointers_and_cleanup(self):
+    def run_cleanup(self, prune=None):
+        with patch.object(mirror, 'public_identity', side_effect=self.digest), \
+             patch.object(mirror, 'github_previous_manifest', return_value=(self.release.outer, self.verified)), \
+             patch.object(mirror, 'prune', side_effect=prune or (lambda *args: self.deleted.append(args))):
+            mirror.cleanup_published()
+
+    def test_both_sources_verified_before_pointers_and_public_cleanup(self):
         def checked_put(source, key, file, mutable=False):
             for target in ('cos', 'r2'):
                 self.assertIn(mirror.base(target) + self.asset['path'], self.reads)
             self.put(source, key, file, mutable)
         self.run_release(put=checked_put)
         self.assertEqual(self.writes, [('cos', 'latest-lees-pdf.json'), ('r2', 'latest-lees-pdf.json')])
+        self.assertFalse(self.deleted)
+        self.run_cleanup()
         self.assertEqual(len(self.deleted), 1)
         for source in ('cos', 'r2'):
-            self.assertEqual(self.reads.count(mirror.base(source) + self.asset['path']), 2)
+            self.assertEqual(self.reads.count(mirror.base(source) + self.asset['path']), 4)
             readiness = json.loads((self.root / f'readiness-{source}.json').read_text())
             self.assertEqual(readiness['runId'], '42')
 
-    def test_release_retains_previous_objects_and_rechecks_both_pointers(self):
-        self.run_release(retain_previous=True)
-        self.assertEqual(self.writes, [('cos', 'latest-lees-pdf.json'), ('r2', 'latest-lees-pdf.json')])
-        self.assertFalse(self.deleted)
-        for source in ('cos', 'r2'):
-            self.assertEqual(self.reads.count(mirror.base(source) + self.asset['path']), 2)
-            self.assertIn(mirror.base(source) + 'latest-lees-pdf.json', self.reads)
+    def test_cleanup_refuses_missing_or_different_official_release(self):
+        mismatch = self.verified | {'payload': self.payload | {'releaseId': 'lees-pdf-v1.0.2'}}
+        for published in (None, (self.release.outer, mismatch)):
+            with self.subTest(published=published), \
+                 patch.object(mirror, 'github_previous_manifest', return_value=published), \
+                 patch.object(mirror, 'public_identity') as head, patch.object(mirror, 'prune') as prune:
+                with self.assertRaisesRegex(RuntimeError, 'Latest public GitHub PDF release'):
+                    mirror.cleanup_published()
+                head.assert_not_called()
+                prune.assert_not_called()
 
     def test_missing_backup_blocks_all_writes_and_cleanup(self):
         self.store.pop(mirror.base('r2') + self.asset['path'])
-        with self.assertRaisesRegex(RuntimeError, 'r2.*lees-pdf-test-setup.exe'):
+        with self.assertRaisesRegex(RuntimeError, 'r2.*windows-x86_64-setup.exe'):
             self.run_release()
         self.assertFalse(self.writes)
         self.assertFalse(self.deleted)
@@ -109,8 +120,9 @@ class ReleaseTests(unittest.TestCase):
     def test_post_cleanup_detects_current_asset_damage(self):
         def damage(*args):
             self.store[mirror.base('cos') + self.asset['path']] = b'broken'
+        self.run_release()
         with self.assertRaisesRegex(RuntimeError, 'asset'):
-            self.run_release(prune=damage)
+            self.run_cleanup(prune=damage)
 
     def test_local_package_tamper_is_rejected(self):
         (self.root / Path(self.asset['path']).name).write_bytes(b'changed')
@@ -152,9 +164,11 @@ class ReleaseTests(unittest.TestCase):
         for source in ('cos', 'r2'):
             self.store[mirror.base(source) + 'latest-lees-pdf.json'] = self.release.metadata(source)
         self.store.pop(mirror.base('r2') + self.asset['path'])
-        with patch.object(mirror, 'public_identity', side_effect=self.digest), patch.object(mirror, 'prune') as prune:
+        with patch.object(mirror, 'public_identity', side_effect=self.digest), \
+             patch.object(mirror, 'github_previous_manifest', return_value=(self.release.outer, self.verified)), \
+             patch.object(mirror, 'prune') as prune:
             with self.assertRaisesRegex(RuntimeError, 'asset'):
-                self.release.cleanup()
+                mirror.cleanup_published()
             prune.assert_not_called()
 
     def test_unsafe_signed_asset_path_is_rejected(self):

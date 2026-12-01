@@ -106,5 +106,15 @@ class WorkflowStaticTests(unittest.TestCase):
         self.assertNotIn("inputs.mode == 'stage'", promote)
 
 
+    def test_old_mirrors_are_pruned_only_after_github_publication(self):
+        promote, cleanup = WORKFLOW.split("\n  promote:\n", 1)[1].split("\n  cleanup:\n", 1)
+        self.assertLess(promote.index("mirror.py release-retain-previous"), promote.index("gh release edit"))
+        self.assertEqual(promote.count("gh release download"), 1)
+        self.assertIn("needs: [validate, promote]", cleanup)
+        self.assertIn("!cancelled() && needs.promote.result == 'success'", cleanup)
+        self.assertIn("mirror.py cleanup\n", cleanup)
+        self.assertNotIn("gh release download", cleanup)
+
+
 if __name__ == "__main__":
     unittest.main()
