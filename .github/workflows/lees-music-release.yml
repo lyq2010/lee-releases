@@ -13,7 +13,7 @@ jobs:
     steps:
     - name: Create private source read token
       id: source-token
-      uses: actions/create-github-app-token@v3
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       with:
         client-id: ${{ secrets.SOURCE_APP_ID }}
         private-key: ${{ secrets.SOURCE_APP_PRIVATE_KEY }}
@@ -21,7 +21,7 @@ jobs:
         repositories: lees-music
         permission-contents: read
     - name: Checkout release tools
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         ref: main
         persist-credentials: false
@@ -35,7 +35,7 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         TAG: ${{ inputs.tag }}
       run: python3 -B tools/release/published.py
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       if: steps.existing.outputs.published != 'true'
       with:
         ref: ${{ inputs.tag }}
@@ -47,12 +47,12 @@ jobs:
     - name: Validate private source tag
       if: steps.existing.outputs.published != 'true'
       run: git merge-base --is-ancestor HEAD origin/main
-    - uses: actions/setup-java@v6
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       if: steps.existing.outputs.published != 'true'
       with:
         distribution: temurin
         java-version: '25'
-    - uses: android-actions/setup-android@v4
+    - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
       if: steps.existing.outputs.published != 'true'
     - name: Install Android SDK
       if: steps.existing.outputs.published != 'true'
@@ -79,7 +79,7 @@ jobs:
     - name: Run isolated emulator tests
       id: emulator-tests
       if: steps.existing.outputs.published != 'true'
-      uses: reactivecircus/android-emulator-runner@v2
+      uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
       with:
         api-level: 35
         target: google_apis
@@ -146,14 +146,14 @@ jobs:
     steps:
     - name: Create private source read token
       id: source-token
-      uses: actions/create-github-app-token@v3
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       with:
         client-id: ${{ secrets.SOURCE_APP_ID }}
         private-key: ${{ secrets.SOURCE_APP_PRIVATE_KEY }}
         owner: lyq2010
         repositories: lees-music
         permission-contents: read
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         ref: main
         persist-credentials: false
@@ -167,9 +167,12 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         TAG: ${{ inputs.tag }}
       run: gh release download "lees-music-$TAG" --repo "$RELEASE_REPOSITORY" --dir assets
-    - run: python3 -m pip install cos-python-sdk-v5
+    - name: Install locked COS dependencies
+      run: |
+        python3 -m venv "$RUNNER_TEMP/lees-music-cos"
+        "$RUNNER_TEMP/lees-music-cos/bin/python" -m pip install --require-hashes -r tools/release/cos-requirements.txt
     - name: Checkout COS retry helper
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         ref: main
         persist-credentials: false
@@ -180,21 +183,23 @@ jobs:
         TENCENT_COS_REGION: ${{ secrets.TENCENT_COS_REGION }}
         TENCENT_COS_SECRET_ID: ${{ secrets.TENCENT_COS_SECRET_ID }}
         TENCENT_COS_SECRET_KEY: ${{ secrets.TENCENT_COS_SECRET_KEY }}
-      run: python3 "$GITHUB_WORKSPACE/release-repo/release-tools/cos_retry.py" python3 "$GITHUB_WORKSPACE/release-repo/release-tools/lees-music/mirror.py" cos
+      run: |
+        cos_python="$RUNNER_TEMP/lees-music-cos/bin/python"
+        "$cos_python" "$GITHUB_WORKSPACE/release-repo/release-tools/cos_retry.py" "$cos_python" "$GITHUB_WORKSPACE/release-repo/release-tools/lees-music/mirror.py" cos
   r2:
     needs: release
     runs-on: ubuntu-latest
     steps:
     - name: Create private source read token
       id: source-token
-      uses: actions/create-github-app-token@v3
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       with:
         client-id: ${{ secrets.SOURCE_APP_ID }}
         private-key: ${{ secrets.SOURCE_APP_PRIVATE_KEY }}
         owner: lyq2010
         repositories: lees-music
         permission-contents: read
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         ref: main
         persist-credentials: false
@@ -208,11 +213,11 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         TAG: ${{ inputs.tag }}
       run: gh release download "lees-music-$TAG" --repo "$RELEASE_REPOSITORY" --dir assets
-    - uses: actions/setup-node@v7
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
-        node-version: '22'
+        node-version: '22.23.5'
     - name: Checkout mirror metadata tooling
-      uses: actions/checkout@v7
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         ref: main
         persist-credentials: false

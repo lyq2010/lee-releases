@@ -115,7 +115,7 @@ def main(provider):
         reject_replacement(objects, manifest["version"], paths)
 
         def upload(path):
-            subprocess.run(["npx", "--yes", "wrangler@4", "r2", "object", "put",
+            subprocess.run(["npx", "--yes", "wrangler@4.170.0", "r2", "object", "put",
                 f"packing-list-releases/{path.name}", "--file", str(path), "--remote",
                 "--content-type", "application/json" if path.suffix == ".json" else "application/octet-stream"], check=True)
 

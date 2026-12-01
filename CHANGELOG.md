@@ -2,6 +2,8 @@
 
 ## 未发布
 
+- Lee’s Music 发布流程固定 Actions 提交、Node.js 22.23.5 和 Wrangler 4.170.0，COS 使用独立 Python 环境安装经 SHA-256 校验的锁定依赖。
+
 - Lee’s PDF 1.0.2 双平台构建沿用已验包的固定 ONNX Runtime 恢复路径，逐项核对库的大小和 SHA-256。发行晋升复核 COS/R2 后更新下载指针，保留上一版镜像。
 
 - 更新 Lee's Emby 专属 README，补齐音乐库、歌词、跨账户播放队列与混播、多账户搜索、HDR 与 NAS 蓝光直读，以及安装、数据保留和应用内更新说明。

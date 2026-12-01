@@ -16,25 +16,25 @@
 | `androidx.autofill:autofill:1.0.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.collection:collection-jvm:1.6.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.collection:collection-ktx:1.6.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.animation:animation-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.animation:animation-core-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.foundation:foundation-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.foundation:foundation-layout-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.material3:material3-android:1.5.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.material3:material3-ripple-android:1.5.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.animation:animation-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.animation:animation-core-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.foundation:foundation-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.foundation:foundation-layout-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.material3:material3-android:1.5.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.material3:material3-ripple-android:1.5.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.compose.material:material-icons-core-android:1.7.8` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.compose.material:material-icons-extended-android:1.7.8` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.material:material-ripple-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.runtime:runtime-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.runtime:runtime-annotation-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.runtime:runtime-retain-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.runtime:runtime-saveable-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.ui:ui-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.ui:ui-geometry-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.ui:ui-graphics-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.ui:ui-text-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.ui:ui-unit-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.compose.ui:ui-util-android:1.13.0-rc01` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.material:material-ripple-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.runtime:runtime-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.runtime:runtime-annotation-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.runtime:runtime-retain-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.runtime:runtime-saveable-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.ui:ui-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.ui:ui-geometry-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.ui:ui-graphics-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.ui:ui-text-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.ui:ui-unit-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.compose.ui:ui-util-android:1.13.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.concurrent:concurrent-futures:1.2.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.core:core-ktx:1.19.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.core:core-viewtree:1.0.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
@@ -53,18 +53,18 @@
 | `androidx.graphics:graphics-path:1.1.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.graphics:graphics-shapes-android:1.0.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.interpolator:interpolator:1.0.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-common-java8:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-common-jvm:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-livedata-core:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-process:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-runtime-android:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-service:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-viewmodel-android:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
-| `androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-common-java8:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-common-jvm:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-livedata-core:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-process:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-runtime-android:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-service:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-viewmodel-android:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
+| `androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.media3:media3-common:1.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.media3:media3-container:1.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
 | `androidx.media3:media3-database:1.11.1` | [The Apache Software License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt) |
@@ -1199,7 +1199,7 @@
 
 
 
-## androidx.compose.animation:animation-android:1.13.0-rc01 — META-INF/androidx/compose/animation/animation/LICENSE.txt
+## androidx.compose.animation:animation-android:1.13.0 — META-INF/androidx/compose/animation/animation/LICENSE.txt
 
 
                                  Apache License
@@ -1381,7 +1381,7 @@
 
 
 
-## androidx.compose.animation:animation-core-android:1.13.0-rc01 — META-INF/androidx/compose/animation/animation-core/LICENSE.txt
+## androidx.compose.animation:animation-core-android:1.13.0 — META-INF/androidx/compose/animation/animation-core/LICENSE.txt
 
 
                                  Apache License
@@ -1563,7 +1563,7 @@
 
 
 
-## androidx.compose.foundation:foundation-android:1.13.0-rc01 — META-INF/androidx/compose/foundation/foundation/LICENSE.txt
+## androidx.compose.foundation:foundation-android:1.13.0 — META-INF/androidx/compose/foundation/foundation/LICENSE.txt
 
 
                                  Apache License
@@ -1745,7 +1745,7 @@
 
 
 
-## androidx.compose.foundation:foundation-layout-android:1.13.0-rc01 — META-INF/androidx/compose/foundation/foundation-layout/LICENSE.txt
+## androidx.compose.foundation:foundation-layout-android:1.13.0 — META-INF/androidx/compose/foundation/foundation-layout/LICENSE.txt
 
 
                                  Apache License
@@ -1927,7 +1927,7 @@
 
 
 
-## androidx.compose.material3:material3-android:1.5.0-rc01 — META-INF/androidx/compose/material3/material3/LICENSE.txt
+## androidx.compose.material3:material3-android:1.5.0 — META-INF/androidx/compose/material3/material3/LICENSE.txt
 
 
                                  Apache License
@@ -2109,7 +2109,7 @@
 
 
 
-## androidx.compose.material3:material3-ripple-android:1.5.0-rc01 — META-INF/androidx/compose/material3/material3-ripple/LICENSE.txt
+## androidx.compose.material3:material3-ripple-android:1.5.0 — META-INF/androidx/compose/material3/material3-ripple/LICENSE.txt
 
 
                                  Apache License
@@ -2291,7 +2291,7 @@
 
 
 
-## androidx.compose.material:material-ripple-android:1.13.0-rc01 — META-INF/androidx/compose/material/material-ripple/LICENSE.txt
+## androidx.compose.material:material-ripple-android:1.13.0 — META-INF/androidx/compose/material/material-ripple/LICENSE.txt
 
 
                                  Apache License
@@ -2473,7 +2473,7 @@
 
 
 
-## androidx.compose.runtime:runtime-android:1.13.0-rc01 — META-INF/androidx/compose/runtime/runtime/LICENSE.txt
+## androidx.compose.runtime:runtime-android:1.13.0 — META-INF/androidx/compose/runtime/runtime/LICENSE.txt
 
 
                                  Apache License
@@ -2655,7 +2655,7 @@
 
 
 
-## androidx.compose.runtime:runtime-annotation-android:1.13.0-rc01 — META-INF/androidx/compose/runtime/runtime-annotation/LICENSE.txt
+## androidx.compose.runtime:runtime-annotation-android:1.13.0 — META-INF/androidx/compose/runtime/runtime-annotation/LICENSE.txt
 
 
                                  Apache License
@@ -2837,7 +2837,7 @@
 
 
 
-## androidx.compose.runtime:runtime-retain-android:1.13.0-rc01 — META-INF/androidx/compose/runtime/runtime-retain/LICENSE.txt
+## androidx.compose.runtime:runtime-retain-android:1.13.0 — META-INF/androidx/compose/runtime/runtime-retain/LICENSE.txt
 
 
                                  Apache License
@@ -3019,7 +3019,7 @@
 
 
 
-## androidx.compose.runtime:runtime-saveable-android:1.13.0-rc01 — META-INF/androidx/compose/runtime/runtime-saveable/LICENSE.txt
+## androidx.compose.runtime:runtime-saveable-android:1.13.0 — META-INF/androidx/compose/runtime/runtime-saveable/LICENSE.txt
 
 
                                  Apache License
@@ -3201,7 +3201,7 @@
 
 
 
-## androidx.compose.ui:ui-android:1.13.0-rc01 — META-INF/androidx/compose/ui/ui/LICENSE.txt
+## androidx.compose.ui:ui-android:1.13.0 — META-INF/androidx/compose/ui/ui/LICENSE.txt
 
 
                                  Apache License
@@ -3383,7 +3383,7 @@
 
 
 
-## androidx.compose.ui:ui-geometry-android:1.13.0-rc01 — META-INF/androidx/compose/ui/ui-geometry/LICENSE.txt
+## androidx.compose.ui:ui-geometry-android:1.13.0 — META-INF/androidx/compose/ui/ui-geometry/LICENSE.txt
 
 
                                  Apache License
@@ -3565,7 +3565,7 @@
 
 
 
-## androidx.compose.ui:ui-graphics-android:1.13.0-rc01 — META-INF/androidx/compose/ui/ui-graphics/LICENSE.txt
+## androidx.compose.ui:ui-graphics-android:1.13.0 — META-INF/androidx/compose/ui/ui-graphics/LICENSE.txt
 
 
                                  Apache License
@@ -3747,7 +3747,7 @@
 
 
 
-## androidx.compose.ui:ui-text-android:1.13.0-rc01 — META-INF/androidx/compose/ui/ui-text/LICENSE.txt
+## androidx.compose.ui:ui-text-android:1.13.0 — META-INF/androidx/compose/ui/ui-text/LICENSE.txt
 
 
                                  Apache License
@@ -3929,7 +3929,7 @@
 
 
 
-## androidx.compose.ui:ui-unit-android:1.13.0-rc01 — META-INF/androidx/compose/ui/ui-unit/LICENSE.txt
+## androidx.compose.ui:ui-unit-android:1.13.0 — META-INF/androidx/compose/ui/ui-unit/LICENSE.txt
 
 
                                  Apache License
@@ -4111,7 +4111,7 @@
 
 
 
-## androidx.compose.ui:ui-util-android:1.13.0-rc01 — META-INF/androidx/compose/ui/ui-util/LICENSE.txt
+## androidx.compose.ui:ui-util-android:1.13.0 — META-INF/androidx/compose/ui/ui-util/LICENSE.txt
 
 
                                  Apache License
@@ -6687,7 +6687,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-common-java8:2.11.0 — META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt
+## androidx.lifecycle:lifecycle-common-java8:2.11.1 — META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt
 
 
                                  Apache License
@@ -6869,7 +6869,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-common-jvm:2.11.0 — META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
+## androidx.lifecycle:lifecycle-common-jvm:2.11.1 — META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
 
 
                                  Apache License
@@ -7051,7 +7051,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-livedata-core:2.11.0 — META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt
+## androidx.lifecycle:lifecycle-livedata-core:2.11.1 — META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt
 
 
                                  Apache License
@@ -7233,7 +7233,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-process:2.11.0 — META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt
+## androidx.lifecycle:lifecycle-process:2.11.1 — META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt
 
 
                                  Apache License
@@ -7415,7 +7415,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-runtime-android:2.11.0 — META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt
+## androidx.lifecycle:lifecycle-runtime-android:2.11.1 — META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt
 
 
                                  Apache License
@@ -7597,7 +7597,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0 — META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt
+## androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1 — META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt
 
 
                                  Apache License
@@ -7779,7 +7779,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0 — META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt
+## androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1 — META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt
 
 
                                  Apache License
@@ -7961,7 +7961,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-service:2.11.0 — META-INF/androidx/lifecycle/lifecycle-service/LICENSE.txt
+## androidx.lifecycle:lifecycle-service:2.11.1 — META-INF/androidx/lifecycle/lifecycle-service/LICENSE.txt
 
 
                                  Apache License
@@ -8143,7 +8143,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-viewmodel-android:2.11.0 — META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt
+## androidx.lifecycle:lifecycle-viewmodel-android:2.11.1 — META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt
 
 
                                  Apache License
@@ -8325,7 +8325,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0 — META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt
+## androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1 — META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt
 
 
                                  Apache License
@@ -8507,7 +8507,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0 — META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt
+## androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1 — META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt
 
 
                                  Apache License
@@ -8689,7 +8689,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 
-## androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0 — META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt
+## androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1 — META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt
 
 
                                  Apache License
