@@ -23,6 +23,12 @@ class RetentionTests(unittest.TestCase):
         selected = 'releases/lees-pdf/releases/0.1.0/SHA256SUMS'
         self.assertEqual(retention.old_assets([selected, 'other/lees-pdf/releases/0.1.0/SHA256SUMS'], '0.1.1', 'releases'), [selected])
 
+    def test_pdf_release_root_marker_is_preserved(self):
+        root = 'downloads/lees-pdf/releases/'
+        old = root + '1.0.7/SHA256SUMS'
+        current = root + '1.0.8/SHA256SUMS'
+        self.assertEqual(retention.old_assets([root, old, current], '1.0.8', 'downloads'), [old])
+
     def test_newer_release_stops_cleanup(self):
         with self.assertRaises(RuntimeError):
             retention.old_assets(['lees-pdf/releases/0.2.0/SHA256SUMS'], '0.1.1')

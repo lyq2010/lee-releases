@@ -29,7 +29,7 @@ def old_assets(keys, version, prefix=''):
     root = (root + '/' if root else '') + 'lees-pdf/releases/'
     old = []
     for key in keys:
-        if not key.startswith(root):
+        if key == root or not key.startswith(root):
             continue
         directory, separator, name = key[len(root):].partition('/')
         if not separator or not VERSION.fullmatch(directory) or name not in release_names(directory):
