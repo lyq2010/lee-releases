@@ -100,7 +100,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10.0.401
+          global-json-file: source/global.json
 
       - name: Restore NuGet package cache
         id: nuget-cache
@@ -113,7 +113,7 @@ jobs:
 
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 26.14.0
 
       - name: Install pnpm
         if: ${{ !inputs.skip_worker }}
