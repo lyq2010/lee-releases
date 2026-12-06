@@ -21,17 +21,17 @@ class ReleaseTests(unittest.TestCase):
         parent = Path(os.environ.get('LEES_TEST_OUTPUT', Path(tempfile.gettempdir()) / 'lees-pdf-release-tests'))
         parent.mkdir(parents=True, exist_ok=True)
         self.root = Path(tempfile.mkdtemp(dir=parent))
-        self.environment = patch.dict(os.environ, {'PUBLIC_TAG': 'lees-pdf-v1.0.1', 'GITHUB_RUN_ID': '42',
+        self.environment = patch.dict(os.environ, {'PUBLIC_TAG': 'liye-pdf-v1.0.1', 'GITHUB_RUN_ID': '42',
                                                    'COS_PUBLIC_BASE_URL': 'https://cos.example/'})
         self.environment.start()
         self.addCleanup(self.environment.stop)
-        name = 'lees-pdf-1.0.1-windows-x86_64-setup.exe'
+        name = 'liye-pdf-1.0.1-windows-x86_64-setup.exe'
         data = b'public test installer'
         (self.root / name).write_bytes(data)
         sha = hashlib.sha256(data).hexdigest()
-        self.asset = {'path': 'lees-pdf/releases/1.0.1/' + name, 'size': len(data), 'sha256': sha,
+        self.asset = {'path': 'liye-pdf/releases/1.0.1/' + name, 'size': len(data), 'sha256': sha,
                       'signature': 'test-package-signature'}
-        self.payload = {'version': '1.0.1', 'releaseId': 'lees-pdf-v1.0.1',
+        self.payload = {'version': '1.0.1', 'releaseId': 'liye-pdf-v1.0.1',
                         'platforms': {target: {'updaterArtifact': self.asset, 'installerArtifact': self.asset}
                                       for target in ('darwin-aarch64', 'windows-x86_64')}}
         self.verified = {'payload': self.payload, 'payloadSha256': 'a' * 64}
@@ -75,7 +75,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn(mirror.base(target) + self.asset['path'], self.reads)
             self.put(source, key, file, mutable)
         self.run_release(put=checked_put)
-        self.assertEqual(self.writes, [('cos', 'latest-lees-pdf.json'), ('r2', 'latest-lees-pdf.json')])
+        self.assertEqual(self.writes, [('cos', 'latest-liye-pdf.json'), ('r2', 'latest-liye-pdf.json')])
         self.assertFalse(self.deleted)
         self.run_cleanup()
         self.assertEqual(len(self.deleted), 1)
@@ -85,7 +85,7 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(readiness['runId'], '42')
 
     def test_cleanup_refuses_missing_or_different_official_release(self):
-        mismatch = self.verified | {'payload': self.payload | {'releaseId': 'lees-pdf-v1.0.2'}}
+        mismatch = self.verified | {'payload': self.payload | {'releaseId': 'liye-pdf-v1.0.2'}}
         for published in (None, (self.release.outer, mismatch)):
             with self.subTest(published=published), \
                  patch.object(mirror, 'github_previous_manifest', return_value=published), \
@@ -149,20 +149,20 @@ class ReleaseTests(unittest.TestCase):
         prior_payload = dict(self.payload, version='1.0.0')
         prior_outer = {'version': '1.0.0', 'release': {'testBoundary': True}}
         for source in ('cos', 'r2'):
-            self.store[mirror.base(source) + 'latest-lees-pdf.json'] = mirror.manifest_metadata(prior_outer, prior_payload, source)
+            self.store[mirror.base(source) + 'latest-liye-pdf.json'] = mirror.manifest_metadata(prior_outer, prior_payload, source)
         with patch.object(mirror, 'github_previous_manifest', return_value=(prior_outer, {
                 'payload': prior_payload, 'payloadSha256': 'b' * 64})), \
              patch.object(mirror, 'public_identity', side_effect=self.digest), \
              patch.object(mirror.urllib.request, 'build_opener') as network:
             self.release.check_previous()
             network.assert_not_called()
-            self.store[mirror.base('r2') + 'latest-lees-pdf.json'] = b'unknown pointer'
+            self.store[mirror.base('r2') + 'latest-liye-pdf.json'] = b'unknown pointer'
             with self.assertRaisesRegex(RuntimeError, 'does not match'):
                 self.release.check_previous()
 
     def test_standalone_cleanup_verifies_assets_before_pruning(self):
         for source in ('cos', 'r2'):
-            self.store[mirror.base(source) + 'latest-lees-pdf.json'] = self.release.metadata(source)
+            self.store[mirror.base(source) + 'latest-liye-pdf.json'] = self.release.metadata(source)
         self.store.pop(mirror.base('r2') + self.asset['path'])
         with patch.object(mirror, 'public_identity', side_effect=self.digest), \
              patch.object(mirror, 'github_previous_manifest', return_value=(self.release.outer, self.verified)), \

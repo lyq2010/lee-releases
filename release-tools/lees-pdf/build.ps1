@@ -63,7 +63,7 @@ if($IsWindows){
     if(!(Test-Path -LiteralPath (Join-Path $source 'crates/desktop-update/examples/sign-native-package.rs'))){throw '该源码Tag不包含原生更新签名工具；不回落到旧签名链'}
     $cache='I:/DevCache'
     $env:TEMP=Join-Path $cache 'Temp';$env:TMP=$env:TEMP
-    $env:CARGO_HOME=Join-Path $cache 'cargo';$env:CARGO_TARGET_DIR=Join-Path $cache 'lees-pdf-native-target';$env:CARGO_INCREMENTAL='0'
+    $env:CARGO_HOME=Join-Path $cache 'cargo';$env:CARGO_TARGET_DIR=Join-Path $cache 'liye-pdf-target';$env:CARGO_INCREMENTAL='0'
     $env:PYTHONPYCACHEPREFIX=Join-Path $cache 'python-pycache';$env:PYTHONUTF8='1'
     $private=Join-Path $cache 'lees-pdf-private-signing'
     $null=New-Item -ItemType Directory -Force -Path $private,$env:TEMP,$env:CARGO_HOME
@@ -79,7 +79,7 @@ if($IsWindows){
         Set-CiCertificateTrust -CertificateFile $certFile -ExpectedSha256 $public.windowsCertificateSha256
     }finally{$certificate.Dispose()}
     $tools=Get-Content -Raw -Encoding UTF8 (Join-Path $source 'native/dependencies/windows-tools.json') | ConvertFrom-Json
-    $candidate=Join-Path $cache 'lees-pdf-native-candidate'
+    $candidate=Join-Path $cache 'liye-pdf-candidate'
     Push-Location $source
     try {
         Write-Output 'LEES_BUILD_PHASE:fetch'
@@ -115,7 +115,7 @@ if($IsWindows){
     if(!(Test-Path -LiteralPath $entry)){throw '该源码Tag不包含原生 macOS 发行入口；不构建旧应用'}
     if(!(Test-Path -LiteralPath (Join-Path $source 'crates/desktop-update/examples/sign-native-package.rs'))){throw '该源码Tag不包含原生更新签名工具；不回落到旧签名链'}
     if(!$env:DEVELOPER_DIR -or !(Test-Path -LiteralPath $env:DEVELOPER_DIR)){throw '缺少可用的 Xcode Developer 目录'}
-    $cache=Join-Path $env:RUNNER_TEMP 'lees-pdf-native-macos'
+    $cache=Join-Path $env:RUNNER_TEMP 'liye-pdf-macos'
     $tools=Join-Path $cache 'tools'
     $null=New-Item -ItemType Directory -Force -Path $cache,$tools
     if(Test-Path -LiteralPath (Join-Path $source '.tools')){throw '源码检出含未知依赖目录'}
@@ -151,4 +151,4 @@ if($IsWindows){
     }
 }
 } finally { $PSNativeCommandUseErrorActionPreference=$nativePreference }
-Write-Output "Lee’s PDF $target $version 原生发行资产已核对；尚未公布"
+Write-Output "理页 $target $version 原生发行资产已核对；尚未公布"

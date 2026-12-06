@@ -16,9 +16,9 @@ function fixture(){
  const {privateKey,publicKey}=generateKeyPairSync('ed25519');
  const config={keyId:'local-test-key',releasePublicKey:publicKey.export({format:'der',type:'spki'}).subarray(-32).toString('base64'),windowsCertificateSha256:'c'.repeat(64)};
  for(const target of ['darwin-aarch64','windows-x86_64']){
-  const updater=`lees-pdf-1.0.1-${target}${target.startsWith('darwin')?'.app.tar.gz':'-setup.exe'}`,material=`lees-pdf-1.0.1-${target}-NOTICES.txt`;
+  const updater=`liye-pdf-1.0.1-${target}${target.startsWith('darwin')?'.app.tar.gz':'-setup.exe'}`,material=`liye-pdf-1.0.1-${target}-NOTICES.txt`;
   writeFileSync(join(root,updater),'synthetic installer');writeFileSync(join(root,material),'synthetic notices');
-  writeFileSync(join(root,`${target}.json`),JSON.stringify({native:true,target,version:'1.0.1',sourceRevision:'a'.repeat(40),bundleId:'app.lees.pdf',updater,installer:updater,updaterSignature:'synthetic updater signature',runtimeManifestSha256:'b'.repeat(64),releaseNotes:'## 1.0.1 (2026-10-15)\n\n- 更新流程改进。\n- 设置修复。\n',signerCertificateSha256:target.startsWith('windows')?config.windowsCertificateSha256:null,materials:[material]}));
+  writeFileSync(join(root,`${target}.json`),JSON.stringify({native:true,target,version:'1.0.1',sourceRevision:'a'.repeat(40),bundleId:'app.liye.pdf',updater,installer:updater,updaterSignature:'synthetic updater signature',runtimeManifestSha256:'b'.repeat(64),releaseNotes:'## 1.0.1 (2026-10-15)\n\n- 更新流程改进。\n- 设置修复。\n',signerCertificateSha256:target.startsWith('windows')?config.windowsCertificateSha256:null,materials:[material]}));
   writeFileSync(join(root,`${target}-public-config.json`),JSON.stringify(config));
  }
  writeFileSync(join(root,'private-source.ts'),'private sentinel; must never be uploaded');
@@ -28,7 +28,7 @@ async function assemble(f){
  const original=childProcess.execFileSync,argv=process.argv,env={...process.env},calls=[];
  childProcess.execFileSync=(command,args)=>{assert.equal(command,'gh');calls.push(args);};syncBuiltinESMExports();
  process.argv=['node','manifest.mjs',f.root];
- Object.assign(process.env,{RELEASE_VERSION:'1.0.1',PUBLIC_TAG:'lees-pdf-v1.0.1',COS_PUBLIC_BASE_URL:'https://cos.example/',LEESPDF_RELEASE_PRIVATE_KEY:f.privateKey.export({format:'pem',type:'pkcs8'})});
+ Object.assign(process.env,{RELEASE_VERSION:'1.0.1',PUBLIC_TAG:'liye-pdf-v1.0.1',COS_PUBLIC_BASE_URL:'https://cos.example/',LEESPDF_RELEASE_PRIVATE_KEY:f.privateKey.export({format:'pem',type:'pkcs8'})});
  try{await import(new URL(`../manifest.mjs?test=${++sequence}`,import.meta.url));return calls;}
  finally{childProcess.execFileSync=original;syncBuiltinESMExports();process.argv=argv;process.env=env;}
 }

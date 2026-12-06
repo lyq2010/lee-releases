@@ -33,7 +33,7 @@ class MirrorStageTests(unittest.TestCase):
                     return SimpleNamespace(returncode=0)
 
                 with mock.patch.object(STAGE.subprocess, 'run', side_effect=command), contextlib.redirect_stdout(io.StringIO()):
-                    code = STAGE.stage(folder, 'lees-pdf-v1.0.1')
+                    code = STAGE.stage(folder, 'liye-pdf-v1.0.1')
                 self.assertEqual(code, 1 if failed else 0)
                 self.assertEqual(set(uploaded), {'cos', 'r2'} - ({failed} if failed else set()))
 

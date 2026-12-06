@@ -163,7 +163,7 @@ def run(command, log, phase, timeout=10800, quiet_timeout=2700, interval=30):
                     if line.startswith("Compiling ") or line.startswith("Finished "):
                         units += 1
                         name = line.split()[1] if line.startswith("Compiling ") else ""
-                        component = {"lees-pdf-native-ui":"ui", "lees-pdf-native":"host",
+                        component = {"liye-pdf-ui":"ui", "liye-pdf":"host",
                                      "lees-reader-core":"pdf-core", "lees-ocr-engine":"ocr",
                                      "lees-scan-engine":"scan"}.get(name, "dependencies")
             code = process.wait(timeout=max(1, timeout - (time.monotonic() - started)))

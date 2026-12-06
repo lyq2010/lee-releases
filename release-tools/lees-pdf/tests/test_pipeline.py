@@ -66,7 +66,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("if(!$env:CARGO_HOME)", build)
 
     def test_full_release_workflow_restored(self):
-        self.assertIn("name: Lee's PDF Release", WORKFLOW)
+        self.assertIn("name: 理页 Release", WORKFLOW)
         self.assertIn("workflow_dispatch:", WORKFLOW)
         self.assertIn("promote:", WORKFLOW)
         self.assertIn("platform:", WORKFLOW)
@@ -91,7 +91,7 @@ class PipelineTests(unittest.TestCase):
 
 class WorkflowStaticTests(unittest.TestCase):
     def test_workflow_name_and_matrix_without_pwsh(self):
-        self.assertIn("name: Lee's PDF Release", WORKFLOW)
+        self.assertIn("name: 理页 Release", WORKFLOW)
         self.assertIn("macos-26", WORKFLOW)
         self.assertIn("build-native-macos-release.ps1", BUILD.read_text("utf-8"))
 

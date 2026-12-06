@@ -10,8 +10,8 @@ INVENTORY_LIMIT = 10_000
 
 
 def release_names(version):
-    windows = f'lees-pdf-{version}-windows-x86_64'
-    mac = f'lees-pdf-{version}-darwin-aarch64'
+    windows = f'liye-pdf-{version}-windows-x86_64'
+    mac = f'liye-pdf-{version}-darwin-aarch64'
     return {
         '', 'release-manifest.json', 'release-notes.txt', 'SHA256SUMS',
         windows + '-setup.exe', windows + '-setup.exe.sig', windows + '-publisher.cer',
@@ -26,7 +26,7 @@ def old_assets(keys, version, prefix=''):
         raise RuntimeError('Invalid current PDF release version')
     current = tuple(map(int, version.split('.')))
     root = prefix.strip('/')
-    root = (root + '/' if root else '') + 'lees-pdf/releases/'
+    root = (root + '/' if root else '') + 'liye-pdf/releases/'
     old = []
     for key in keys:
         if key == root or not key.startswith(root):
@@ -80,7 +80,7 @@ def cos_keys(client, bucket, prefix):
 
 
 def r2_keys(path):
-    keys, seen, params = [], set(), {'prefix': 'lees-pdf/releases/', 'per_page': 1000}
+    keys, seen, params = [], set(), {'prefix': 'liye-pdf/releases/', 'per_page': 1000}
     while True:
         page = api('GET', path, params)
         rows = page.get('result')
@@ -104,7 +104,7 @@ def prune(version, cos_base, required, check_pointers):
     client = CosS3Client(CosConfig(Region=os.environ['TENCENT_COS_REGION'], SecretId=os.environ['TENCENT_COS_SECRET_ID'], SecretKey=os.environ['TENCENT_COS_SECRET_KEY'], Scheme='https'))
     bucket = os.environ['TENCENT_COS_BUCKET']
     prefix = urllib.parse.urlsplit(cos_base).path.strip('/')
-    root = (prefix + '/' if prefix else '') + 'lees-pdf/releases/'
+    root = (prefix + '/' if prefix else '') + 'liye-pdf/releases/'
     cos_old = inventory(cos_keys(client, bucket, root), version, prefix, required)
     account = os.environ.get('CF_ACCOUNT_ID')
     if not account:

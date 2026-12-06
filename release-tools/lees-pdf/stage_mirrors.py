@@ -25,7 +25,7 @@ def stage_one(source, folder, tag):
 
 
 def stage(folder, tag):
-    if not folder.is_dir() or not re.fullmatch(r'lees-pdf-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', tag):
+    if not folder.is_dir() or not re.fullmatch(r'liye-pdf-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', tag):
         raise RuntimeError('Invalid mirror staging directory or release tag')
     results = {}
     with ThreadPoolExecutor(max_workers=2) as pool:

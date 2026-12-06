@@ -15,7 +15,7 @@ class BuildActivityTests(unittest.TestCase):
 
     def test_only_owned_descendants_and_safe_labels(self):
         rows = [(42, 1, 1, 1024, 'pwsh private-password'),
-                (43, 42, 2, 2048, '/private/tool/rustc --crate-name lees_pdf_native_ui secret'),
+                (43, 42, 2, 2048, '/private/tool/rustc --crate-name liye_pdf_ui secret'),
                 (44, 43, 3, 4096, '/usr/bin/ld secret'),
                 (99, 1, 100, 99999, '/usr/bin/rustc --crate-name private_secret')]
         snapshot = ACTIVITY.descendants(rows, 42)
@@ -25,7 +25,7 @@ class BuildActivityTests(unittest.TestCase):
         self.assertNotIn('secret', repr(snapshot))
 
     def test_macos_ps_sampling(self):
-        result = mock.Mock(stdout='42 1 00:01.50 1024 /bin/pwsh private\n43 42 00:02.00 2048 /bin/rustc --crate-name lees_pdf_native_ui\n')
+        result = mock.Mock(stdout='42 1 00:01.50 1024 /bin/pwsh private\n43 42 00:02.00 2048 /bin/rustc --crate-name liye_pdf_ui\n')
         with mock.patch.object(ACTIVITY.os, 'name', 'posix'), mock.patch.object(
                 ACTIVITY.subprocess, 'run', return_value=result):
             snapshot = ACTIVITY.process_activity(42)

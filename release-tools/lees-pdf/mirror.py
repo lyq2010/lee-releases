@@ -48,7 +48,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 def public_identity(url):
     # HEAD only: never read object bodies, even partially or into memory.
     request = urllib.request.Request(url, method='HEAD', headers={
-        'User-Agent': 'Mozilla/5.0 LeesPDF-Release/1', 'Cache-Control': 'no-cache',
+        'User-Agent': 'Mozilla/5.0 LiyePDF-Release/1', 'Cache-Control': 'no-cache',
         'Accept-Encoding': 'identity'})
     try:
         with urllib.request.build_opener(NoRedirect).open(request, timeout=30) as response:
@@ -93,7 +93,7 @@ def manifest_metadata(outer, payload, source):
 def verify_manifest_heads(source, outer, payload, prefix, pointers):
     expected = identity(manifest_metadata(outer, payload, source))
     versioned = prefix + 'release-manifest.json'
-    for key in (versioned, 'latest-lees-pdf.json') if pointers else (versioned,):
+    for key in (versioned, 'latest-liye-pdf.json') if pointers else (versioned,):
         if public_identity(urllib.parse.urljoin(base(source), key)) != expected:
             raise RuntimeError('Mirror manifest does not match signed release')
 
@@ -103,17 +103,17 @@ def github_previous_manifest():
     rows = json.loads(subprocess.check_output([
         'gh', 'release', 'list', '--repo', 'lyq2010/lee-releases', '--exclude-drafts',
         '--exclude-pre-releases', '--limit', '100', '--json', 'tagName'], encoding='utf-8'))
-    tags = [row['tagName'] for row in rows if re.fullmatch(r'lees-pdf-v[0-9]+\.[0-9]+\.[0-9]+', row['tagName'])]
+    tags = [row['tagName'] for row in rows if re.fullmatch(r'liye-pdf-v[0-9]+\.[0-9]+\.[0-9]+', row['tagName'])]
     if not tags:
         return None
-    tag = max(tags, key=lambda value: tuple(map(int, value.removeprefix('lees-pdf-v').split('.'))))
+    tag = max(tags, key=lambda value: tuple(map(int, value.removeprefix('liye-pdf-v').split('.'))))
     raw = subprocess.check_output([
         'gh', 'release', 'download', tag, '--repo', 'lyq2010/lee-releases',
         '--pattern', 'release-manifest.json', '--output', '-'], encoding='utf-8')
     if len(raw.encode('utf-8')) > 65536:
         raise RuntimeError('GitHub release manifest exceeds budget')
     verified = verified_manifest(raw=raw)
-    if verified['payload']['releaseId'] != tag or tag != 'lees-pdf-v' + verified['payload']['version']:
+    if verified['payload']['releaseId'] != tag or tag != 'liye-pdf-v' + verified['payload']['version']:
         raise RuntimeError('Prior GitHub release identity mismatch')
     return json.loads(raw), verified
 
@@ -125,7 +125,7 @@ def cleanup_published():
     outer, verified = published
     payload = verified['payload']
     version = payload['version']
-    prefix = f'lees-pdf/releases/{version}/'
+    prefix = f'liye-pdf/releases/{version}/'
     assets = {}
     for platform in payload['platforms'].values():
         for kind in ('updaterArtifact', 'installerArtifact'):
@@ -194,9 +194,9 @@ class Release:
         self.verified = verified_manifest(root / 'release-manifest.json')
         self.payload = self.verified['payload']
         self.version = self.payload['version']
-        if self.payload['releaseId'] != env('PUBLIC_TAG') or env('PUBLIC_TAG') != f'lees-pdf-v{self.version}':
+        if self.payload['releaseId'] != env('PUBLIC_TAG') or env('PUBLIC_TAG') != f'liye-pdf-v{self.version}':
             raise RuntimeError('Draft tag does not match signed release identity')
-        self.prefix = f'lees-pdf/releases/{self.version}/'
+        self.prefix = f'liye-pdf/releases/{self.version}/'
         self.outer = json.loads((root / 'release-manifest.json').read_text(encoding='utf-8'))
         self.files = self.artifacts()
         self.expected = {key: file_identity(file) for key, file in self.files.items()}
@@ -215,7 +215,7 @@ class Release:
                 result[path] = file
         for line in (self.root / 'SHA256SUMS').read_text(encoding='utf-8').splitlines():
             digest, name = line.split('  ', 1)
-            if Path(name).name != name or not name.startswith('lees-pdf-'):
+            if Path(name).name != name or not name.startswith('liye-pdf-'):
                 raise RuntimeError('Unsafe public material name')
             file = self.root / name
             if hashlib.sha256(file.read_bytes()).hexdigest() != digest:
@@ -264,7 +264,7 @@ class Release:
             if old_version > new_version or (old_version == new_version and verified['payloadSha256'] != self.verified['payloadSha256']):
                 raise RuntimeError('Refusing a downgrade or conflicting release version')
         for source in SOURCES:
-            actual = public_identity(urllib.parse.urljoin(base(source), 'latest-lees-pdf.json'))
+            actual = public_identity(urllib.parse.urljoin(base(source), 'latest-liye-pdf.json'))
             if actual is None or actual == identity(self.metadata(source)):
                 continue
             if previous and actual == identity(manifest_metadata(outer, verified['payload'], source)):
@@ -280,7 +280,7 @@ class Release:
         for source in SOURCES:
             local = self.root / f'manifest-{source}.json'
             local.write_bytes(self.metadata(source))
-            put(source, 'latest-lees-pdf.json', local, mutable=True)
+            put(source, 'latest-liye-pdf.json', local, mutable=True)
         self.verify_both(pointers=True)
 
 

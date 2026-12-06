@@ -61,7 +61,7 @@ def main():
     name, expected, directory, libraries = PACKAGES[args.target]
     args.scratch.mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        ["gh", "release", "download", "lees-pdf-v1.0.0", "--repo",
+        ["gh", "release", "download", "liye-pdf-v1.0.0", "--repo",
          "lyq2010/lee-releases", "--pattern", name, "--dir", str(args.scratch)],
         check=True,
     )

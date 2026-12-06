@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="app-icon.png" width="104" height="104" alt="Lee’s PDF 应用图标" />
+<img src="app-icon.png" width="104" height="104" alt="理页 应用图标" />
 
-# Lee’s PDF
+# 理页
 
 ### 看清每一页，编辑每一个细节。
 
@@ -13,7 +13,7 @@
 ![macOS 26+](https://img.shields.io/badge/macOS-26%2B-333333?logo=apple&logoColor=white)
 ![私有源码](https://img.shields.io/badge/源码-私有-64748B)
 
-[下载版本](https://github.com/lyq2010/lee-releases/releases?q=%22Lee%E2%80%99s+PDF%22&expanded=true) · [更新记录](https://github.com/lyq2010/lee-releases/releases?q=%22Lee%E2%80%99s+PDF%22&expanded=true) · [反馈问题](https://github.com/lyq2010/lee-releases/issues)
+[下载版本](https://github.com/lyq2010/lee-releases/releases?q=pdf&expanded=true) · [更新记录](https://github.com/lyq2010/lee-releases/releases?q=pdf&expanded=true) · [反馈问题](https://github.com/lyq2010/lee-releases/issues)
 
 </div>
 
@@ -46,21 +46,21 @@ OCR、字体拟合和办公格式转换会受原稿、字体及版面影响，�
 
 | 平台 | 系统要求 | 安装包 | 更新记录 |
 | --- | --- | --- | --- |
-| Windows | Windows 11 24H2+、x64 | `lees-pdf-*-windows-x86_64-setup.exe` | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=%22Lee%E2%80%99s+PDF%22&expanded=true) |
-| Mac | macOS 26+、Apple Silicon | `lees-pdf-*-darwin-aarch64.dmg` | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=%22Lee%E2%80%99s+PDF%22&expanded=true) |
+| Windows | Windows 11 24H2+、x64 | `liye-pdf-*-windows-x86_64-setup.exe` | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=pdf&expanded=true) |
+| Mac | macOS 26+、Apple Silicon | `liye-pdf-*-darwin-aarch64.dmg` | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=pdf&expanded=true) |
 
 ### Windows
 
-1. 在产品发行列表下载 `lees-pdf-*-windows-x86_64-setup.exe`。
+1. 在产品发行列表下载 `liye-pdf-*-windows-x86_64-setup.exe`。
 2. 核对同一发行版的 SHA-256 和公钥证书；安装器会核对固定发布者证书，按需请求管理员授权以建立系统信任，取消授权则停止安装。
 3. 运行安装程序，默认采用系统支持的语言，也可选择简体中文、英语、日语或韩语，按提示完成安装。
 4. 从开始菜单打开应用，选择或拖入文档；设置中可打开系统默认 PDF 应用选项。
 
-Windows 使用自签证书签名；首次下载或运行安装器仍可能显示 SmartScreen 提示，证书身份与 SHA-256 以同一发行版提供的材料为准。安装不会主动将 PDF 默认查看器改为 Lee’s PDF。
+Windows 使用自签证书签名；首次下载或运行安装器仍可能显示 SmartScreen 提示，证书身份与 SHA-256 以同一发行版提供的材料为准。安装不会主动将 PDF 默认查看器改为 理页。
 
 ### Mac
 
-1. 下载并打开 `lees-pdf-*-darwin-aarch64.dmg`，将应用拖入「应用程序」。
+1. 下载并打开 `liye-pdf-*-darwin-aarch64.dmg`，将应用拖入「应用程序」。
 2. 首次打开若被系统阻止，前往「系统设置 → 隐私与安全性」确认允许。
 3. 打开文档，使用工作台中的阅读、编辑与页面工具。
 

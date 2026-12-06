@@ -61,14 +61,14 @@ class MetadataPolicyTests(unittest.TestCase):
             mirror.NoRedirect().redirect_request(None, None, 302, '', {}, 'https://elsewhere.example/asset')
 
     def test_github_prior_manifest_is_verified_in_memory_and_never_read_from_bucket(self):
-        payload = {'version': '1.0.2', 'releaseId': 'lees-pdf-v1.0.2'}
-        calls = ['[{"tagName":"lees-pdf-v1.0.1"},{"tagName":"lees-mail-v9.0.0"},{"tagName":"lees-pdf-v1.0.2"}]', '{"release":{}}']
+        payload = {'version': '1.0.2', 'releaseId': 'liye-pdf-v1.0.2'}
+        calls = ['[{"tagName":"liye-pdf-v1.0.1"},{"tagName":"lees-mail-v9.0.0"},{"tagName":"liye-pdf-v1.0.2"}]', '{"release":{}}']
         with patch.object(mirror.subprocess, 'check_output', side_effect=calls) as command, \
              patch.object(mirror, 'verified_manifest', return_value={'payload': payload}) as verify, \
              patch.object(mirror.urllib.request, 'build_opener') as bucket, \
              patch.object(Path, 'write_bytes') as write:
             self.assertEqual(mirror.github_previous_manifest()[1]['payload'], payload)
-            self.assertIn('lees-pdf-v1.0.2', command.call_args.args[0])
+            self.assertIn('liye-pdf-v1.0.2', command.call_args.args[0])
             self.assertEqual(command.call_args.args[0][-2:], ['--output', '-'])
             verify.assert_called_once_with(raw='{"release":{}}')
             bucket.assert_not_called()
@@ -87,7 +87,7 @@ class MetadataPolicyTests(unittest.TestCase):
                         'TENCENT_COS_SECRET_KEY': 'synthetic', 'TENCENT_COS_BUCKET': 'test'}), \
              patch.object(mirror, 'file_identity', return_value=expected), \
              patch.object(mirror, 'public_identity', side_effect=[None, expected]):
-            mirror.put('cos', 'lees-pdf/releases/1.0.0/test.exe', file)
+            mirror.put('cos', 'liye-pdf/releases/1.0.0/test.exe', file)
             options = sdk.CosS3Client.return_value.put_object.call_args.kwargs
             self.assertEqual(options['ContentLength'], '123')
             self.assertEqual(options['ContentMD5'], base64.b64encode(bytes.fromhex(expected[0])).decode('ascii'))

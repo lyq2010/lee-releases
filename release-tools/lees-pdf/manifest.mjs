@@ -5,7 +5,7 @@ import {join,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
 const root=process.argv[2],version=process.env.RELEASE_VERSION,tag=process.env.PUBLIC_TAG;
 const fail=()=>{throw new Error('发行资产或签名身份不一致');};
-if(!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version??'')||tag!==`lees-pdf-v${version}`)fail();
+if(!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version??'')||tag!==`liye-pdf-v${version}`)fail();
 const read=name=>JSON.parse(readFileSync(join(root,name),'utf8'));
 const targets=['darwin-aarch64','windows-x86_64'];
 const rows=targets.map(target=>read(`${target}.json`));
@@ -19,22 +19,22 @@ if(pub!==config.releasePublicKey)fail();
 const files=new Map();
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 function artifact(name,signature){
- if(basename(name)!==name||!/^lees-pdf-[\w.-]+$/.test(name))fail();
+ if(basename(name)!==name||!/^liye-pdf-[\w.-]+$/.test(name))fail();
  const bytes=readFileSync(join(root,name));if(!bytes.length||bytes.length>768*1024*1024)fail();
- const result={path:`lees-pdf/releases/${version}/${name}`,size:bytes.length,sha256:sha(bytes),signature:signature??null};
+ const result={path:`liye-pdf/releases/${version}/${name}`,size:bytes.length,sha256:sha(bytes),signature:signature??null};
  files.set(name,result);return result;
 }
 const platforms={};
 for(const [index,row] of rows.entries()){
  const target=targets[index];
- if(row.native!==true||row.version!==version||row.target!==target||row.sourceRevision!==rows[0].sourceRevision||!/^[a-f0-9]{40}$/.test(row.sourceRevision)||row.bundleId!=='app.lees.pdf'||!row.updaterSignature||!/^[a-f0-9]{64}$/.test(row.runtimeManifestSha256))fail();
+ if(row.native!==true||row.version!==version||row.target!==target||row.sourceRevision!==rows[0].sourceRevision||!/^[a-f0-9]{40}$/.test(row.sourceRevision)||row.bundleId!=='app.liye.pdf'||!row.updaterSignature||!/^[a-f0-9]{64}$/.test(row.runtimeManifestSha256))fail();
  if(target==='windows-x86_64'&&row.signerCertificateSha256!==config.windowsCertificateSha256)fail();
  platforms[target]={minOs:target.startsWith('darwin')?'26.0':'10.0.26100',arch:target.split('-')[1],bundleId:row.bundleId,protocol:2,schema:1,runtimeManifestSha256:row.runtimeManifestSha256,signerCertificateSha256:row.signerCertificateSha256??null,updaterArtifact:artifact(row.updater,row.updaterSignature),installerArtifact:artifact(row.installer,null)};
  for(const name of row.materials)artifact(name,null);
 }
 const publishedAt=new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
-const notes=`Lee’s PDF ${version}（Windows x64 / macOS Apple Silicon）。应用内更新会询问未保存内容，并在重启后恢复已保存文档。`;
-const payload={schemaVersion:1,product:'lees-pdf',channel:'stable',releaseId:tag,version,sourceRevision:rows[0].sourceRevision,publishedAt,notes,platforms};
+const notes=`理页 ${version}（Windows x64 / macOS Apple Silicon）。应用内更新会询问未保存内容，并在重启后恢复已保存文档。`;
+const payload={schemaVersion:1,product:'liye-pdf',channel:'stable',releaseId:tag,version,sourceRevision:rows[0].sourceRevision,publishedAt,notes,platforms};
 const bytes=Buffer.from(JSON.stringify(payload));const signature=sign(null,bytes,key);
 if(!verify(null,bytes,createPublicKey(key),signature))fail();
 const release={keyId:config.keyId,payloadBase64:bytes.toString('base64'),signatureBase64:signature.toString('base64')};
@@ -49,4 +49,4 @@ writeFileSync(join(root,'release-notes.txt'),releaseNotes);
 // Strict allowlist: never glob private checkout, diagnostics, PDB, maps or source archives.
 const assets=['release-manifest.json','SHA256SUMS','release-notes.txt'].map(name=>join(root,name));
 execFileSync('gh',['release','upload',tag,'--repo','lyq2010/lee-releases','--clobber',...assets],{stdio:'inherit'});
-execFileSync('gh',['release','edit',tag,'--repo','lyq2010/lee-releases','--title',`Lee’s PDF ${version}`,'--notes-file',join(root,'release-notes.txt')],{stdio:'inherit'});
+execFileSync('gh',['release','edit',tag,'--repo','lyq2010/lee-releases','--title',`理页 ${version}`,'--notes-file',join(root,'release-notes.txt')],{stdio:'inherit'});

@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 
-COMPONENTS = {"lees_pdf_native_ui": "ui", "lees_pdf_native": "host",
+COMPONENTS = {"liye_pdf_ui": "ui", "liye_pdf": "host",
               "lees_reader_core": "pdf-core", "lees_ocr_engine": "ocr",
               "lees_scan_engine": "scan"}
 
