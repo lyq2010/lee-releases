@@ -32,6 +32,10 @@ if ($installers.Count -ne 1) {
     throw "Expected exactly one setup executable, found $($installers.Count)"
 }
 
+if ((Test-Path -LiteralPath $resolvedStageDirectory) -and
+    (Get-ChildItem -LiteralPath $resolvedStageDirectory -Force | Select-Object -First 1)) {
+    throw "Expected an empty legacy release stage"
+}
 New-Item -ItemType Directory -Force $resolvedStageDirectory | Out-Null
 $msixName = "LeesMail_${Version}_x64.msix"
 $packageName = "LeesMail_${Version}_x64-setup.exe"

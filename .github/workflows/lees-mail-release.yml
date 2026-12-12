@@ -303,10 +303,10 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $false
           $repo = $env:GITHUB_REPOSITORY
           $tag = $env:PUBLIC_TAG
-          $files = @(Get-ChildItem -LiteralPath 'release-stage' -File | Sort-Object Length)
-          if ($files.Count -lt 5) {
-            throw "Expected at least 5 staged files, found $($files.Count)"
-          }
+          python -X utf8 -B ../release-repo/release-tools/lees-mail/verify_legacy_stage.py release-stage $env:VERSION
+          if ($LASTEXITCODE -ne 0) { throw "Legacy release verification failed" }
+          $files = @(Get-ChildItem -LiteralPath 'release-stage' -File -Force | Sort-Object Length)
+          if ($files.Count -ne 5) { throw "Legacy release stage changed" }
 
           gh release delete $tag --repo $repo --yes
           gh release create $tag --repo $repo --title "Lee's Mail for Windows $($env:VERSION)" --notes-file artifacts/release-notes.md --draft --latest=false
