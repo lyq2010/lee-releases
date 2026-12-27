@@ -4,7 +4,7 @@
 
 **Lee 系列应用的公开下载与使用中心**
 
-Windows 与 macOS 原生工具箱、邮件客户端、PDF 编辑工具、Emby 媒体客户端，以及 Android 音乐播放器。
+Windows 系统维护工具、跨平台邮件客户端与 PDF 编辑工具、Windows Emby 客户端和 Android 音乐播放器。
 
 </div>
 
@@ -13,7 +13,6 @@ Windows 与 macOS 原生工具箱、邮件客户端、PDF 编辑工具、Emby �
 | 产品 | 用途 |
 | --- | --- |
 | [Lee's 系统工具箱](docs/lees-system-toolbox/README.md) | Windows 原生系统维护工具 |
-| [Lee’s Toolbox Mac](docs/lees-toolbox-mac/README.md) | Apple Silicon 原生业务工具箱，提供建筑板、冷库板等工具 |
 | [Lee's Mail](docs/lees-mail/README.md) | Windows 与 macOS 邮件客户端 |
 | [理页](docs/lees-pdf/README.md) | Windows 与 macOS 本地 PDF 阅读、编辑与扫描处理工具 |
 | [Lee's Emby](docs/lees-emby/README.md) | Windows 原生 Emby 媒体客户端，支持本地播放 |
@@ -26,7 +25,6 @@ Windows 与 macOS 原生工具箱、邮件客户端、PDF 编辑工具、Emby �
 | 版本 | 适用系统 | 下载入口 | 安装文件 |
 |---|---|---|---|
 | [Lee's 系统工具箱](docs/lees-system-toolbox/README.md) | Windows 11 22H2+ x64 | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=%22Lee%27s+%E7%B3%BB%E7%BB%9F%E5%B7%A5%E5%85%B7%E7%AE%B1%22&expanded=true) | `lees-system-toolbox_*_x64-setup.exe` |
-| [Lee’s Toolbox Mac](docs/lees-toolbox-mac/README.md) | Apple Silicon、macOS 14+ | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=%22Lee%E2%80%99s+Toolbox+Mac%22&expanded=true) | `Lee.s.Toolbox.Mac_*_macOS_arm64.dmg` |
 | [Lee's Mail for Windows](docs/lees-mail/README.md#windows) | Windows 11 22H2+ x64 | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=%22Lee%27s+Mail+for+Windows%22&expanded=true) | `LeesMail_*_x64-setup.exe` |
 | [Lee's Mail for Mac](docs/lees-mail/README.md#mac) | Apple Silicon、macOS 15+ | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=%22Lee%27s+Mail+for+Mac%22&expanded=true) | `LeesMail-*-arm64.dmg` |
 | [理页](docs/lees-pdf/README.md) | Windows 11 24H2+ x64；Apple Silicon、macOS 26+ | [公开发行版](https://github.com/lyq2010/lee-releases/releases?q=pdf&expanded=true) | `liye-pdf-*-windows-x86_64-setup.exe` / `liye-pdf-*-darwin-aarch64.dmg` |
@@ -52,13 +50,13 @@ Mail、PDF 与 Emby 安装后可通过应用内提示更新后续版本。
 
 ### macOS
 
-[工具箱功能与使用说明](docs/lees-toolbox-mac/README.md) · [Mail 功能与使用说明](docs/lees-mail/README.md#mac) · [PDF 功能与使用说明](docs/lees-pdf/README.md#mac)
+[Mail 功能与使用说明](docs/lees-mail/README.md#mac) · [PDF 功能与使用说明](docs/lees-pdf/README.md#mac)
 
 1. 下载对应产品的 `.dmg`。
 2. 打开 DMG，将应用拖入“应用程序”。
 3. 如果系统阻止首次打开，请前往“系统设置 → 隐私与安全性”确认允许。
 
-Lee's Mail for Mac、Lee’s Toolbox Mac 与 理页 使用 ad-hoc 应用签名，不申请 Developer ID，也不执行 Apple 公证。首次安装需要按上面的步骤确认；后续应用内更新会校验 HTTPS 来源、文件大小、SHA-256 和对应签名。
+Lee's Mail for Mac 与理页使用 ad-hoc 应用签名，不申请 Developer ID，也不执行 Apple 公证。首次安装需要按上面的步骤确认；后续应用内更新会校验 HTTPS 来源、文件大小、SHA-256 和对应签名。
 
 ### Android · Lee’s Music
 

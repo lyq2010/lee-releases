@@ -1,4 +1,4 @@
-"""Execute the actual toolbox mirror snippets with synthetic files and metadata APIs."""
+"""Execute the system toolbox mirror snippets with synthetic files and metadata APIs."""
 import contextlib
 import hashlib
 import io
@@ -33,21 +33,14 @@ class WorkflowMirrorTests(unittest.TestCase):
         network.start()
         self.addCleanup(network.stop)
 
-    def fixture(self, product):
-        native = product == "native"
-        filename = "native-release.yml" if native else "lees-system-toolbox-release.yml"
-        self.workflow = (ROOT / ".github/workflows" / filename).read_text()
-        self.asset = "Lee.s.Toolbox.Mac_1.2.3_macOS_arm64.dmg" if native else "lees-system-toolbox_1.2.3_x64-setup.exe"
-        self.feed = "latest-native.json" if native else "latest-lees-system-toolbox.json"
+        self.workflow = (ROOT / ".github/workflows/lees-system-toolbox-release.yml").read_text()
+        self.asset = "lees-system-toolbox_1.2.3_x64-setup.exe"
+        self.feed = "latest-lees-system-toolbox.json"
         payload = b"synthetic release artifact"
         (self.root / "assets" / self.asset).write_bytes(payload)
-        if native:
-            self.manifest = {"version": "1.2.3", "platforms": {"darwin-aarch64-native": {
-                "url": f"https://github.example/{self.asset}", "signature": "synthetic signature"}}}
-        else:
-            self.manifest = {"version": "1.2.3", "platform": "windows-x86_64", "certificateThumbprint": "fixture",
-                             "url": f"https://github.example/{self.asset}", "size": len(payload),
-                             "sha256": hashlib.sha256(payload).hexdigest()}
+        self.manifest = {"version": "1.2.3", "platform": "windows-x86_64", "certificateThumbprint": "fixture",
+                         "url": f"https://github.example/{self.asset}", "size": len(payload),
+                         "sha256": hashlib.sha256(payload).hexdigest()}
         self.write_manifest()
 
     def write_manifest(self):
@@ -101,46 +94,31 @@ class WorkflowMirrorTests(unittest.TestCase):
             self.execute(scripts[1])
         self.assertGreaterEqual(len(methods), 2)
 
-    def test_cos_metadata_verification_for_both_toolboxes(self):
-        for product in ("native", "system"):
-            with self.subTest(product=product):
-                self.fixture(product)
-                self.cos()
+    def test_cos_metadata_verification(self):
+        self.cos()
 
-    def test_r2_management_metadata_for_both_toolboxes(self):
-        for product in ("native", "system"):
-            with self.subTest(product=product):
-                self.fixture(product)
-                self.r2()
+    def test_r2_management_metadata(self):
+        self.r2()
 
     def test_cos_mismatch_stops_before_cleanup(self):
-        for product in ("native", "system"):
-            with self.subTest(product=product):
-                self.fixture(product)
-                with self.assertRaisesRegex(SystemExit, "size mismatch"):
-                    self.cos(bad_size=True)
-                self.client.delete_object.assert_not_called()
-                self.client.list_objects.assert_not_called()
+        with self.assertRaisesRegex(SystemExit, "size mismatch"):
+            self.cos(bad_size=True)
+        self.client.delete_object.assert_not_called()
+        self.client.list_objects.assert_not_called()
 
     def test_r2_mismatch_stops_before_cleanup(self):
-        for product in ("native", "system"):
-            with self.subTest(product=product):
-                self.fixture(product)
-                with self.assertRaisesRegex(SystemExit, "size mismatch"):
-                    self.r2(bad_size=True)
+        with self.assertRaisesRegex(SystemExit, "size mismatch"):
+            self.r2(bad_size=True)
 
     def test_wrong_local_version_stops_before_upload(self):
-        for product in ("native", "system"):
-            with self.subTest(product=product):
-                self.fixture(product)
-                self.manifest["version"] = "9.9.9"
-                self.write_manifest()
-                with self.assertRaises(SystemExit):
-                    self.cos()
-                self.client.upload_file.assert_not_called()
-                self.client.put_object.assert_not_called()
-                with self.assertRaises(SystemExit):
-                    self.r2()
+        self.manifest["version"] = "9.9.9"
+        self.write_manifest()
+        with self.assertRaises(SystemExit):
+            self.cos()
+        self.client.upload_file.assert_not_called()
+        self.client.put_object.assert_not_called()
+        with self.assertRaises(SystemExit):
+            self.r2()
 
 
 if __name__ == "__main__":

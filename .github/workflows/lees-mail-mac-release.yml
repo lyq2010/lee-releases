@@ -1,7 +1,7 @@
 name: Lee's Mail Mac Release
 
 # 私有源码仓 lyq2010/lees-mail-mac 打 tag 后在这里发版。
-# 更新通道沿用 native-release.yml 的双通道做法：COS 为主、R2 为备，
+# 更新通道以 COS 为主、R2 为备，
 # 两条通道各放一份 latest-lees-mail-electron.json，客户端按顺序失败切换。
 # COS／R2 核对仅用本地文件及远端 HEAD／列表元数据，禁止下载对象正文。
 on:
@@ -32,7 +32,7 @@ concurrency:
 env:
   SOURCE_REPO: lyq2010/lees-mail-mac
   MANIFEST_NAME: latest-lees-mail-electron.json
-  # 与 native-release.yml 相同的备用通道，非 secret。
+  # 备用通道，非 secret。
   R2_BUCKET: packing-list-releases
   R2_PUBLIC_BASE_URL: https://plt-releases.leenbsl.workers.dev
 
@@ -559,7 +559,7 @@ jobs:
             "${R2_BUCKET}/${MANIFEST_NAME}" --file "assets/${MANIFEST_NAME}" \
             --content-type "application/json; charset=utf-8" --remote
 
-          # 清理旧版本产物。这个桶与 Lee's Toolbox Mac 共用，所以前缀严格限定为
+          # 清理旧版本产物。这个桶由多个产品共用，所以前缀严格限定为
           # LeesMail-，且只删 .dmg / .dmg.minisig，不碰清单和别的项目的对象。
           python3 - "$account_id" <<'PY'
           import json, os, re, sys, urllib.parse, urllib.request
